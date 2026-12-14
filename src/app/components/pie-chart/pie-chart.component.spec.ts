@@ -1,6 +1,4 @@
 import { vi } from 'vitest';
-import { APIService } from '../../services/api-service.service';
-import { of } from 'rxjs';
 import { AppModule } from '../../app.module';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
@@ -14,8 +12,7 @@ describe('PieChartComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AppModule],
-      providers: [{ provide: APIService, useValue: { getPieValues: () => of([]) } }]
+      imports: [AppModule]
     })
     .compileComponents();
 
