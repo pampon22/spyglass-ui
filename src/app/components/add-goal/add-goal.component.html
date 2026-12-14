@@ -16,8 +16,7 @@
                     <div *ngIf="description?.invalid && (description?.dirty || description?.touched)"
                     class="alert alert-danger">
                     <div>
-                        <p-message *ngIf="description?.errors?.['required']" severity="warn" 
-                        text="You need to describe your goal"></p-message>
+                        <div *ngIf="description?.errors?.['required']" class="text-warning" role="alert">You need to describe your goal</div>
                     </div>
                 </div>
                 </div>
@@ -36,8 +35,7 @@
                     <div *ngIf="amount_needed?.invalid && (amount_needed?.dirty || amount_needed?.touched)"
                     class="alert alert-danger">
                     <div>
-                        <p-message *ngIf="amount_needed?.errors?.['required']" severity="warn" 
-                        text="Enter amount needed"></p-message>
+                        <div *ngIf="amount_needed?.errors?.['required']" class="text-warning" role="alert">Enter amount needed</div>
                     </div>
                 </div>
                 </div>
@@ -56,8 +54,7 @@
                     <div *ngIf="amount_saved?.invalid && (amount_saved?.dirty || amount_saved?.touched)"
                     class="alert alert-danger">
                     <div>
-                        <p-message *ngIf="amount_saved?.errors?.['required']" severity="warn" 
-                        text="Enter amount saved"></p-message>
+                        <div *ngIf="amount_saved?.errors?.['required']" class="text-warning" role="alert">Enter amount saved</div>
                     </div>
                 </div>
                 </div>
@@ -76,8 +73,7 @@
                     <div *ngIf="complete_by?.invalid && (complete_by?.dirty || complete_by?.touched)"
                     class="alert alert-danger">
                     <div>
-                        <p-message *ngIf="complete_by?.errors?.['required']" severity="warn" 
-                        text="Enter target date"></p-message>
+                        <div *ngIf="complete_by?.errors?.['required']" class="text-warning" role="alert">Enter target date</div>
                     </div>
                 </div>
                 </div>
