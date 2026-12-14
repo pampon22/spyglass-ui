@@ -78,24 +78,7 @@ export class AddGoalComponent implements OnInit {
       this.goalDetails.reset();
       this.dialogRef.close('update');
       this.goal = data;
-      console.log(this.goal);
     })
   }
-
-  // get description() {
-  //   return this.goalDetails.get('description');
-  // }
-
-  // get amount_needed() {
-  //   return this.goalDetails.get('amount_needed');
-  // }
-
-  // get amount_saved() {
-  //   return this.goalDetails.get('amount_saved');
-  // }
-
-  // get complete_by() {
-  //   return this.goalDetails.get('complete_by');
-  // }
 
 }
