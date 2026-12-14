@@ -1,10 +1,11 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { Goal } from 'src/app/models/goal.model';
-import { APIService } from 'src/app/services/api-service.service';
+import { Goal } from '../../models/goal.model';
+import { APIService } from '../../services/api-service.service';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
+  standalone: false,
   selector: 'app-add-goal',
   templateUrl: './add-goal.component.html',
   styleUrls: ['./add-goal.component.css']
@@ -77,24 +78,7 @@ export class AddGoalComponent implements OnInit {
       this.goalDetails.reset();
       this.dialogRef.close('update');
       this.goal = data;
-      console.log(this.goal);
     })
   }
-
-  // get description() {
-  //   return this.goalDetails.get('description');
-  // }
-
-  // get amount_needed() {
-  //   return this.goalDetails.get('amount_needed');
-  // }
-
-  // get amount_saved() {
-  //   return this.goalDetails.get('amount_saved');
-  // }
-
-  // get complete_by() {
-  //   return this.goalDetails.get('complete_by');
-  // }
 
 }

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpResponse } from '@angular/common/http';
-import { environment } from 'src/environments/environment';
+import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 import { Observable } from 'rxjs';
 import { Goal } from '../models/goal.model';
 
@@ -31,9 +31,5 @@ export class APIService {
 
   delete(id: number): Observable<any> {
     return this.http.delete<any>(this.url + `${id}`);
-  }
-
-  getPieValues(): Observable<any> {
-    return this.http.get<any>(this.url + 'pie');
   }
 }

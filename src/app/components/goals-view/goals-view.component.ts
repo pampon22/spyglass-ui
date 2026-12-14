@@ -1,18 +1,21 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { APIService } from 'src/app/services/api-service.service';
+import { APIService } from '../../services/api-service.service';
 import { AddGoalComponent } from '../add-goal/add-goal.component';
 import { MatPaginator } from '@angular/material/paginator';
 import { MatSort } from '@angular/material/sort';
 import { MatTableDataSource } from '@angular/material/table';
-import { Goal } from 'src/app/models/goal.model';
+import { Goal } from '../../models/goal.model';
 
 @Component({
+  standalone: false,
   selector: 'app-goals-view',
   templateUrl: './goals-view.component.html',
   styleUrls: ['./goals-view.component.css']
 })
-export class GoalsViewComponent implements OnInit {
+export class GoalsViewComponent implements OnInit, OnDestroy {
+
+  private refreshTimer?: ReturnType<typeof setInterval>;
 
   goals: any = [];
 
@@ -26,10 +29,12 @@ export class GoalsViewComponent implements OnInit {
 
   ngOnInit(): void {
     this.retrieveData();
-    setInterval( () => {
-      this.retrieveData();}, 
-       1000)
-    }
+    this.refreshTimer = setInterval(() => this.retrieveData(), 1000);
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.refreshTimer);
+  }
 
   retrieveData(): void {
       this.service.findAll().subscribe((data)=> { 
